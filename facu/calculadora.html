@@ -109,7 +109,7 @@
         
         .binary-calculation .operation-line {
             display: flex;
-            justify-content: space-between;
+            justify-content: flex-end; /* antes: space-between */
             align-items: center;
             margin-bottom: 5px;
         }
@@ -139,7 +139,8 @@
             outline: none;
             border-bottom: 1px dashed var(--border-medium);
             padding: 2px 5px;
-            width: auto;
+            width: 100%;
+            box-sizing: border-box;
             min-width: 80px;
         }
         
@@ -271,10 +272,10 @@
             <div class="calculator-side">
                 <div class="binary-calculation">
                     <span class="first-number">
-                        <input type="text" id="firstNumber" placeholder="00000" maxlength="10">
+                        <input type="text" id="firstNumber" placeholder="00000" maxlength="16">
                     </span>
                     <span class="operation-line">
-                        <input type="text" id="secondNumber" placeholder="00000" maxlength="10">
+                        <input type="text" id="secondNumber" placeholder="00000" maxlength="16">
                     </span>
                     <span class="result-line">
                         <span class="result-display" id="binaryResult">00000</span>

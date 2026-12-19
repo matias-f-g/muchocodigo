@@ -780,3 +780,35 @@ h3 {
 footer.contact p {
   margin: 1rem 0; /* ajustá el espacio vertical entre renglones */
 }
+
+
+/* ===== AVISO SOLO PC ===== */
+
+/* Aviso "solo PC": oculto por defecto */
+.solo-pc-aviso {
+    display: none;
+}
+
+/* Celulares y tablets (pantalla táctil) o ventanas angostas */
+@media (pointer: coarse), (max-width: 1000px) {
+    body.solo-pc > *:not(.solo-pc-aviso) {
+        display: none !important;
+    }
+
+    body.solo-pc .solo-pc-aviso {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        min-height: 100vh;
+        padding: 20px;
+        text-align: center;
+        color: var(--primary-green);
+        font-size: 1.2rem;
+    }
+
+    .solo-pc-aviso a {
+        color: var(--text-light);
+    }
+}
